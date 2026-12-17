@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open PO Dapur Mama - Jajanan Lokal Tradisional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        banana: {
+                            50: '#f3f7f2',
+                            100: '#e2ece0',
+                            600: '#2d5a27',
+                            700: '#23471e',
+                            800: '#1a3617',
+                            900: '#122610',
+                        },
+                        cream: {
+                            50: '#fdfaf3',
+                            100: '#f9f2e1',
+                            200: '#f0e2c0',
+                            300: '#e4cc96',
+                        },
+                        terracotta: {
+                            500: '#c8552d',
+                            600: '#b04823',
+                            700: '#8d3618',
+                        },
+                        gold: {
+                            400: '#f3c64f',
+                            500: '#e5b232',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang bertema jajanan tradisional Nusantara yang hangat dan hidup */
+        .bg-bamboo-pattern {
+            background-color: #fdf8ec;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(243, 198, 79, 0.22) 0%, transparent 34%),
+                radial-gradient(circle at 88% 18%, rgba(200, 85, 45, 0.14) 0%, transparent 36%),
+                radial-gradient(circle at 78% 82%, rgba(45, 90, 39, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 18% 85%, rgba(229, 178, 50, 0.16) 0%, transparent 38%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(176, 72, 35, 0.035) 0px,
+                    rgba(176, 72, 35, 0.035) 2px,
+                    transparent 2px,
+                    transparent 18px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(35, 71, 30, 0.04) 0px,
+                    rgba(35, 71, 30, 0.04) 2px,
+                    transparent 2px,
+                    transparent 18px
+                );
+            background-attachment: fixed;
+        }
+
+        /* Gradien daun pisang tradisional */
+        .bg-banana-leaf {
+            background: linear-gradient(135deg, #162e13 0%, #23471e 52%, #2f6128 100%);
+        }
+
+        /* Hilangkan panah default input number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Pengaturan khusus cetak struk (@media print) */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #printable-receipt, #printable-receipt * {
+                visibility: visible !important;
+            }
+            #printable-receipt {
+                position: fixed !important;
+                left: 50% !important;
+                top: 0 !important;
+                transform: translateX(-50%) !important;
+                width: 80mm !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 12px !important;
+                box-shadow: none !important;
+                border: 1px dashed #333 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bamboo-pattern text-stone-800 antialiased min-h-screen pb-24 lg:pb-12">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER: JUDUL & JADWAL OPEN PO / CLOSE PO                             -->
+    <!-- ===================================================================== -->
+    <header class="bg-banana-leaf text-white shadow-lg border-b-4 border-gold-500">
+        <div class="max-w-6xl mx-auto px-4 py-7 md:py-9 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-extrabold tracking-wide border border-gold-400/30">
+                        Jajanan Lokal Tradisional Homemade
+                    </span>
+                    <h1 class="font-serif text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                        Open PO Dapur Mama
+                    </h1>
+                    <p class="text-xs md:text-sm text-cream-200 max-w-xl">
+                        Pesan aneka cireng isi lumer, dimsum goreng keju chili oil, dan cilok bumbu kacang hangat sesuai selera Anda.
+                    </p>
+                </div>
+
+                <!-- Kotak Jadwal Open PO & Close PO (Terkunci untuk Customer) -->
+                <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 space-y-3 min-w-[270px] sm:min-w-[320px]">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Jadwal Pre-Order</span>
+                        <span id="po-status-badge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white">PO Dibuka</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div>
+                            <label for="po-date-display" class="block text-[10px] font-bold uppercase tracking-wider text-cream-200 mb-1">
+                                OPEN TANGGAL PO
+                            </label>
+                            <input type="text" id="po-date-display" readonly class="w-full px-3 py-2 rounded-xl bg-white text-banana-900 font-extrabold text-xs md:text-sm border border-gold-400 cursor-not-allowed focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="close-po-date-display" class="block text-[10px] font-bold uppercase tracking-wider text-cream-200 mb-1">
+                                CLOSE PO (Batas Pesan)
+                            </label>
+                            <input type="text" id="close-po-date-display" readonly class="w-full px-3 py-2 rounded-xl bg-cream-100 text-terracotta-700 font-extrabold text-xs md:text-sm border border-cream-300 cursor-not-allowed focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Pemberitahuan Jika Sudah Close PO -->
+            <div id="po-closed-banner" class="hidden bg-terracotta-700/95 border border-gold-400/60 text-white rounded-2xl px-4 py-3 text-xs md:text-sm font-bold flex items-center gap-2.5">
+                <i data-lucide="lock" class="w-5 h-5 text-gold-400 shrink-0"></i>
+                <span>Pemesanan Open PO periode ini telah ditutup (CLOSE PO). Daftar menu dan tombol pemesanan dinonaktifkan sementara.</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA: FORM PEMESANAN & DAFTAR MENU                            -->
+    <!-- ===================================================================== -->
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- KOLOM KIRI: DATA PEMESAN & DAFTAR MENU -->
+        <div class="lg:col-span-7 space-y-6">
+            <!-- Data Pemesan -->
+            <section class="bg-white/95 backdrop-blur-xs rounded-3xl p-5 md:p-6 shadow-md border border-cream-300 space-y-4">
+                <div class="flex items-center gap-2.5 border-b border-cream-200 pb-3">
+                    <span class="w-8 h-8 rounded-xl bg-banana-800 text-gold-400 flex items-center justify-center font-extrabold text-sm">1</span>
+                    <div>
+                        <h2 class="font-serif text-lg md:text-xl font-extrabold text-banana-900">Data Pemesan</h2>
+                        <p class="text-xs text-stone-500">Lengkapi data diri untuk konfirmasi pesanan Anda</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-bold text-stone-700 mb-1">
+                            Nama Pemesan <span class="text-terracotta-600">*</span>
+                        </label>
+                        <input type="text" id="customer-name" placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-banana-700">
+                        <p id="error-name" class="hidden text-[11px] text-terracotta-600 font-semibold mt-1">Nama pemesan wajib diisi.</p>
+                    </div>
+                    <div>
+                        <label for="customer-wa" class="block text-xs font-bold text-stone-700 mb-1">
+                            Nomor WhatsApp <span class="text-terracotta-600">*</span>
+                        </label>
+                        <input type="tel" id="customer-wa" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-banana-700">
+                        <p id="error-wa" class="hidden text-[11px] text-terracotta-600 font-semibold mt-1">Nomor WhatsApp wajib diisi.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="block text-xs font-bold text-stone-700 mb-2">
+                        Pilihan Delivery <span class="text-terracotta-600">*</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-cream-300 bg-cream-50 hover:bg-cream-100 cursor-pointer transition">
+                            <input type="radio" name="delivery_option" value="Diantar" onchange="handleDeliveryChange()" class="accent-banana-700 w-4 h-4">
+                            <span class="text-sm font-bold text-stone-800">1. Diantar</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-cream-300 bg-cream-50 hover:bg-cream-100 cursor-pointer transition">
+                            <input type="radio" name="delivery_option" value="Diambil" onchange="handleDeliveryChange()" class="accent-banana-700 w-4 h-4">
+                            <span class="text-sm font-bold text-stone-800">2. Diambil</span>
+                        </label>
+                    </div>
+                    <p id="error-delivery" class="hidden text-[11px] text-terracotta-600 font-semibold mt-1">Pilih metode delivery terlebih dahulu.</p>
+                </div>
+
+                <div id="delivery-address-wrapper" class="hidden space-y-2.5">
+                    <!-- Informasi Pengantaran Gojek / Grab -->
+                    <div class="bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2 text-xs text-amber-950">
+                        <i data-lucide="info" class="w-4 h-4 text-terracotta-600 shrink-0 mt-0.5"></i>
+                        <span class="font-semibold leading-relaxed">Kirim lewat Gojek atau Grab, biaya pengantaran ditanggung pembeli.</span>
+                    </div>
+
+                    <div>
+                        <label for="customer-address" class="block text-xs font-bold text-stone-700 mb-1">
+                            Alamat Lengkap Pengantaran <span class="text-terracotta-600">*</span>
+                        </label>
+                        <textarea id="customer-address" rows="2" oninput="handleAddressInputChange()" placeholder="Masukkan alamat lengkap beserta patokan..." class="w-full px-3.5 py-2 bg-cream-50 border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-banana-700"></textarea>
+                        <p id="error-address" class="hidden text-[11px] text-terracotta-600 font-semibold mt-1">Alamat pengiriman wajib diisi jika memilih Diantar.</p>
+                    </div>
+
+                    <!-- Integrasi Titik Lokasi Google Maps untuk Kurir -->
+                    <div class="bg-banana-50 border border-banana-600/30 rounded-2xl p-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-xs font-bold text-banana-900 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-600"></i>
+                                <span>Titik Lokasi Google Maps (Untuk Kurir)</span>
+                            </div>
+                            <button type="button" id="get-gps-btn" onclick="captureCustomerGpsLocation()" class="px-3 py-1.5 bg-banana-700 hover:bg-banana-800 text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-gold-400"></i>
+                                <span id="get-gps-btn-text">Ambil Titik Lokasi GPS</span>
+                            </button>
+                        </div>
+
+                        <div id="maps-link-preview-box" class="hidden bg-white border border-cream-300 rounded-xl p-2.5 text-[11px] space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="maps-source-badge" class="font-extrabold text-emerald-700">Titik GPS Akurat Terkunci</span>
+                                <a id="maps-preview-anchor" href="#" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Cek di Google Maps</a>
+                            </div>
+                            <div id="maps-link-text" class="text-stone-500 break-all font-mono text-[10px]"></div>
+                        </div>
+                        <p id="maps-helper-hint" class="text-[11px] text-stone-500">
+                            Klik tombol di atas untuk pin lokasi GPS rumah Anda otomatis, atau sistem akan membuatkan link Maps dari alamat yang diketik.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daftar Menu Makanan -->
+            <section class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-md border border-cream-300 overflow-hidden">
+                <div class="p-5 md:p-6 border-b border-cream-200 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-banana-800 text-gold-400 flex items-center justify-center font-extrabold text-sm">2</span>
+                        <div>
+                            <h2 class="font-serif text-lg md:text-xl font-extrabold text-banana-900">Daftar Menu Makanan</h2>
+                            <p class="text-xs text-stone-500">Pilih jumlah pesanan sesuai keinginan Anda</p>
+                        </div>
+                    </div>
+                    <span id="total-items-badge" class="text-xs font-extrabold bg-banana-100 text-banana-800 px-3 py-1 rounded-full">0 Item</span>
+                </div>
+
+                <div id="menu-list-container" class="divide-y divide-cream-200">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <!-- KOLOM KANAN: RINGKASAN PESANAN & PEMBAYARAN -->
+        <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
+            <section class="bg-white/95 backdrop-blur-xs rounded-3xl p-5 md:p-6 shadow-md border border-cream-300 space-y-5">
+                <div class="flex items-center gap-2.5 border-b border-cream-200 pb-3">
+                    <span class="w-8 h-8 rounded-xl bg-terracotta-600 text-white flex items-center justify-center font-extrabold text-sm">3</span>
+                    <div>
+                        <h2 class="font-serif text-lg md:text-xl font-extrabold text-banana-900">Ringkasan &amp; Pembayaran</h2>
+                        <p class="text-xs text-stone-500">Perhitungan total &amp; DP 30% otomatis</p>
+                    </div>
+                </div>
+
+                <div id="selected-items-summary" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+
+                <!-- Pilihan Jenis Pembayaran (DP 30% atau Pelunasan 100%) -->
+                <div class="space-y-2">
+                    <span class="block text-xs font-bold text-stone-700">Pilihan Pembayaran:</span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-cream-300 bg-cream-50 cursor-pointer">
+                            <input type="radio" name="payment_type" value="DP 30%" checked onchange="handlePaymentTypeChange()" class="accent-terracotta-600">
+                            <span class="text-xs font-extrabold text-stone-800">DP 30%</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-cream-300 bg-cream-50 cursor-pointer">
+                            <input type="radio" name="payment_type" value="Pelunasan 100%" onchange="handlePaymentTypeChange()" class="accent-terracotta-600">
+                            <span class="text-xs font-extrabold text-stone-800">Pelunasan 100%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Rincian Nominal -->
+                <div class="bg-cream-50 border border-cream-300 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-semibold text-stone-600">Total Harga Pesanan</span>
+                        <span id="grand-total-display" class="font-extrabold text-stone-900">Rp 0</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-banana-800 text-white px-3.5 py-2.5 rounded-xl">
+                        <div>
+                            <div id="payment-badge-label" class="text-xs font-extrabold text-gold-400">Wajib DP 30%</div>
+                            <div id="payment-sub-label" class="text-[10px] text-cream-200">Minimal tanda jadi pesanan</div>
+                        </div>
+                        <span id="payable-now-display" class="text-base md:text-lg font-black text-gold-400">Rp 0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-1 border-t border-cream-200">
+                        <span id="remaining-label-text" class="text-stone-500 font-medium">Sisa Pelunasan (70%):</span>
+                        <span id="remaining-amount-display" class="font-bold text-stone-700">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Informasi Rekening Pembayaran -->
+                <div class="bg-banana-50 border border-banana-600/30 rounded-2xl p-4 space-y-2.5">
+                    <p class="text-xs font-bold text-banana-900">Terima pembayaran Tunai atau Transfer ke rekening:</p>
+                    <div class="flex items-center justify-between gap-2 bg-white border border-cream-300 rounded-xl p-3">
+                        <div>
+                            <div class="text-xs font-extrabold text-blue-800">BCA: <span class="text-sm font-black tracking-wide">4930339879</span></div>
+                            <div class="text-xs text-stone-600 font-semibold">a.n Sutri Munawaroh</div>
+                        </div>
+                        <button type="button" onclick="copyRekening()" class="px-3 py-1.5 bg-banana-700 hover:bg-banana-800 text-white text-xs font-bold rounded-lg transition cursor-pointer shrink-0">
+                            <span id="copy-btn-text">Salin No. Rek</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-cream-300 bg-white cursor-pointer text-xs font-bold">
+                            <input type="radio" name="payment_method" value="Transfer BCA" checked onchange="handlePaymentMethodChange()" class="accent-banana-700">
+                            <span>Transfer BCA</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-cream-300 bg-white cursor-pointer text-xs font-bold">
+                            <input type="radio" name="payment_method" value="Tunai" onchange="handlePaymentMethodChange()" class="accent-banana-700">
+                            <span>Tunai</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Unggah Bukti Transfer -->
+                <div id="upload-proof-section" class="space-y-1.5">
+                    <label class="block text-xs font-bold text-stone-700">
+                        <span id="upload-proof-label">Unggah Foto Bukti Transfer (DP 30%)</span>
+                        <span id="proof-required-star" class="text-terracotta-600">*</span>
+                    </label>
+                    <div onclick="document.getElementById('dp-proof-input').click()" class="border-2 border-dashed border-cream-300 hover:border-banana-700 bg-cream-50 rounded-2xl p-4 text-center cursor-pointer transition">
+                        <input type="file" id="dp-proof-input" accept="image/*" onchange="handleProofUpload(event)" class="hidden">
+                        <div id="upload-placeholder" class="space-y-1">
+                            <p id="upload-placeholder-title" class="text-xs font-bold text-banana-900">Klik untuk unggah foto bukti transfer DP 30%</p>
+                            <p class="text-[11px] text-stone-500">Format JPG, PNG, atau WEBP</p>
+                        </div>
+                        <div id="upload-preview-container" class="hidden space-y-2">
+                            <img id="dp-proof-preview" src="" alt="Bukti Transfer" class="max-h-36 mx-auto rounded-xl border border-cream-300 object-contain">
+                            <div class="flex items-center justify-center gap-2 text-xs">
+                                <span id="dp-proof-filename" class="text-stone-600 truncate max-w-[180px]"></span>
+                                <button type="button" onclick="removeProofImage(event)" class="text-terracotta-600 font-bold underline cursor-pointer">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="error-proof" class="hidden text-[11px] text-terracotta-600 font-semibold">
+                        <span id="error-proof-text">Mohon unggah bukti transfer DP 30% terlebih dahulu.</span>
+                    </p>
+                </div>
+
+                <!-- Tombol Pesan Sekarang -->
+                <button type="button" id="submit-order-btn" onclick="submitOrder()" class="w-full py-4 px-6 bg-gradient-to-r from-terracotta-600 to-terracotta-500 hover:from-terracotta-700 hover:to-terracotta-600 active:scale-[0.99] text-white font-extrabold text-base md:text-lg rounded-2xl shadow-lg shadow-terracotta-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                    <span id="submit-btn-text">Pesan Sekarang</span>
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER DENGAN TOMBOL ADMIN -->
+    <footer class="max-w-6xl mx-auto px-4 pt-4 pb-8 text-center text-xs text-stone-500 space-y-2">
+        <p>&copy; 2026 Dapur Mama &bull; Homemade Jajanan Lokal Tradisional</p>
+        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-stone-700 font-bold transition cursor-pointer">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span>Menu Khusus Admin</span>
+        </button>
+    </footer>
+
+    <!-- MODAL SUKSES PESANAN, STRUK & KONFIRMASI WA -->
+    <div id="order-success-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 md:p-6 shadow-2xl border border-cream-300 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-cream-200 pb-3 no-print">
+                <div>
+                    <h3 class="font-serif text-lg font-extrabold text-banana-900">Pesanan Berhasil Dibuat!</h3>
+                    <p id="modal-drive-badge" class="text-[11px] text-emerald-700 font-semibold">Struk siap dicetak &amp; dikirim ke WhatsApp Penjual</p>
+                </div>
+                <button type="button" onclick="closeSuccessModal()" class="p-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-stone-600 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Struk Tercetak -->
+            <div id="printable-receipt" class="bg-cream-50 border border-dashed border-stone-400 rounded-2xl p-4 text-xs space-y-2.5 text-stone-800">
+                <div class="text-center border-b border-dashed border-stone-300 pb-2">
+                    <div class="font-serif text-base font-extrabold text-banana-900">DAPUR MAMA</div>
+                    <div id="receipt-po-date" class="font-bold text-[11px] text-terracotta-700">OPEN PO: -</div>
+                    <div class="text-[10px] text-stone-500">No. Nota: <span id="receipt-order-id" class="font-bold">-</span> &bull; <span id="receipt-timestamp">-</span></div>
+                </div>
+
+                <div class="space-y-1 border-b border-dashed border-stone-300 pb-2">
+                    <div class="flex justify-between"><span>Nama:</span><strong id="receipt-name">-</strong></div>
+                    <div class="flex justify-between"><span>No. WA:</span><strong id="receipt-wa">-</strong></div>
+                    <div class="flex justify-between"><span>Delivery:</span><strong id="receipt-delivery">-</strong></div>
+                    <div id="receipt-address-row" class="hidden text-[11px] text-stone-600">Alamat: <span id="receipt-address">-</span></div>
+                    <div id="receipt-maps-row" class="hidden text-[11px] text-blue-700 break-all">
+                        Maps Kurir: <a id="receipt-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold">-</a>
+                    </div>
+                </div>
+
+                <div id="receipt-items-list" class="space-y-1 border-b border-dashed border-stone-300 pb-2"></div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between font-bold"><span>Total Harga:</span><span id="receipt-total">Rp 0</span></div>
+                    <div class="flex justify-between font-extrabold text-banana-900"><span id="receipt-pay-type-label">WAJIB DP (30%):</span><span id="receipt-dp">Rp 0</span></div>
+                    <div class="flex justify-between text-stone-600"><span id="receipt-remaining-label">Sisa Pelunasan (70%):</span><span id="receipt-remaining">Rp 0</span></div>
+                    <div class="flex justify-between text-[11px]"><span>Metode:</span><span id="receipt-payment-method">-</span></div>
+                    <div class="flex justify-between text-[11px]"><span>Status Bukti:</span><span id="receipt-proof-status">-</span></div>
+                </div>
+
+                <div id="receipt-drive-link-row" class="hidden pt-1 border-t border-dashed border-stone-300 break-all text-[10px]">
+                    <span class="font-bold">Link Bukti Drive:</span> <a id="receipt-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">-</a>
+                </div>
+
+                <div id="receipt-proof-thumb-box" class="hidden pt-1 text-center no-print">
+                    <img id="receipt-proof-img" src="" alt="Preview Bukti" class="max-h-24 mx-auto rounded-lg border border-cream-300">
+                </div>
+            </div>
+
+            <p id="wa-helper-note" class="text-[11px] text-stone-500 text-center no-print">
+                Tekan tombol hijau di bawah untuk konfirmasi pesanan ke WhatsApp penjual (08811105517).
+            </p>
+
+            <div class="space-y-2 no-print">
+                <a id="whatsapp-confirm-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm rounded-xl shadow flex items-center justify-center gap-2 transition">
+                    <span>Konfirmasi ke Penjual (WhatsApp)</span>
+                </a>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="printReceipt()" class="py-2.5 px-3 bg-banana-800 hover:bg-banana-900 text-white font-bold text-xs rounded-xl cursor-pointer">
+                        Cetak Struk
+                    </button>
+                    <button type="button" onclick="resetOrderForm()" class="py-2.5 px-3 bg-cream-200 hover:bg-cream-300 text-stone-800 font-bold text-xs rounded-xl cursor-pointer">
+                        Pesanan Baru
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KHUSUS ADMIN -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 md:p-6 shadow-2xl border border-cream-300 space-y-4">
+            <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                <h3 class="font-serif text-lg font-extrabold text-banana-900">Panel Admin Dapur Mama</h3>
+                <button type="button" onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-stone-600 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Langkah 1: Verifikasi PIN Admin -->
+            <div id="admin-pin-step" class="space-y-3">
+                <div>
+                    <label for="admin-pin-input" class="block text-xs font-bold text-stone-700 mb-1">Masukkan PIN Admin</label>
+                    <input type="password" id="admin-pin-input" placeholder="******" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-300 rounded-xl text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-banana-700">
+                    <p id="admin-pin-error" class="hidden text-xs text-terracotta-600 font-bold mt-1">PIN Admin salah. Silakan coba lagi.</p>
+                </div>
+                <button type="button" onclick="verifyAdminPin()" class="w-full py-2.5 bg-banana-700 hover:bg-banana-800 text-white font-bold text-sm rounded-xl transition cursor-pointer">
+                    Buka Pengaturan Admin
+                </button>
+            </div>
+
+            <!-- Langkah 2: Editor Jadwal PO, Close PO, Rekap & Google Drive -->
+            <div id="admin-editor-step" class="hidden space-y-4 max-h-[75vh] overflow-y-auto pr-1">
+                <div class="bg-cream-50 p-4 rounded-2xl border border-cream-300 space-y-3">
+                    <h4 class="font-bold text-sm text-banana-900 flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-4 h-4 text-terracotta-600"></i>
+                        1. Atur Jadwal Open PO &amp; Close PO
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">Tanggal Open PO (Kalender)</label>
+                            <input type="date" id="admin-date-picker" class="w-full px-3.5 py-2 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-banana-700" onchange="syncDatePickerToText()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">Teks Open PO</label>
+                            <input type="text" id="admin-po-text-input" placeholder="Contoh: Sabtu, 19 Desember 2026" class="w-full px-3.5 py-2 bg-white border border-cream-300 rounded-xl text-sm font-semibold text-banana-900 focus:outline-none focus:ring-2 focus:ring-banana-700">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-cream-200">
+                        <div>
+                            <label class="block text-xs font-bold text-terracotta-700 mb-1">Tanggal CLOSE PO (Kalender)</label>
+                            <input type="date" id="admin-close-date-picker" class="w-full px-3.5 py-2 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-600" onchange="syncCloseDatePickerToText()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-terracotta-700 mb-1">Teks Close PO (Batas Pesan)</label>
+                            <input type="text" id="admin-close-po-text-input" placeholder="Contoh: Jumat, 18 Desember 2026" class="w-full px-3.5 py-2 bg-white border border-cream-300 rounded-xl text-sm font-semibold text-terracotta-700 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-stone-500">
+                        Saat memasuki tanggal <strong>CLOSE PO</strong>, customer otomatis tidak dapat memilih menu maupun menekan tombol <strong>Pesan Sekarang</strong>.
+                    </p>
+                </div>
+
+                <!-- Ringkasan Total Pesanan (Siap Produksi per PO) & Jadwal Otomatis 22:00 -->
+                <div class="bg-cream-50 p-4 rounded-2xl border border-cream-300 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-banana-900 flex items-center gap-1.5">
+                            <i data-lucide="clipboard-list" class="w-4 h-4 text-terracotta-600"></i>
+                            Ringkasan Total Pesanan (Siap Produksi per PO)
+                        </h4>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="syncOrdersFromSheets(true)" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-lg transition cursor-pointer">
+                                Sinkronkan Sheets
+                            </button>
+                            <span id="auto-recap-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-banana-100 text-banana-800">
+                                Auto WA 22:00: Siaga
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] text-stone-600 bg-white border border-cream-200 rounded-xl px-3 py-2 flex flex-col gap-1">
+                        <div>Tanggal PO Aktif: <strong id="admin-recap-po-date" class="text-banana-900">-</strong> (<span id="admin-recap-order-count" class="font-bold">0</span> pesanan tercatat)</div>
+                        <div id="admin-h3-reset-info" class="text-[11px] font-medium text-banana-800">Reset otomatis H+1: Menunggu jadwal tanggal PO.</div>
+                        <div id="admin-autosend-detail" class="text-stone-500">Jadwal otomatis kirim rekap total pcs ke 08811105517 pukul 22:00 pada tanggal PO saat halaman terbuka.</div>
+                    </div>
+
+                    <div id="admin-production-summary-list" class="bg-white border border-cream-200 rounded-xl p-3 space-y-1.5 text-xs"></div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="sendProductionRecapNow(false)" class="flex-1 min-w-[160px] py-2.5 px-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5 fill-current"></i>
+                            <span>Kirim / Uji Rekap WA 22:00 (08811105517)</span>
+                        </button>
+                    </div>
+
+                    <a id="admin-direct-wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2 px-3 bg-banana-800 text-gold-400 font-bold text-xs rounded-xl text-center underline">
+                        Klik di sini untuk membuka pesan WhatsApp rekap total pcs (08811105517)
+                    </a>
+                </div>
+
+                <!-- Kelola Daftar Menu Makanan (Tambah, Edit Harga, Hide/Unhide, Hapus) -->
+                <div class="bg-cream-50 p-4 rounded-2xl border border-cream-300 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-banana-900 flex items-center gap-1.5">
+                            <i data-lucide="utensils" class="w-4 h-4 text-terracotta-600"></i>
+                            2. Kelola Daftar Menu Makanan
+                        </h4>
+                        <span id="admin-menu-count-badge" class="text-[10px] font-bold bg-banana-100 text-banana-800 px-2.5 py-0.5 rounded-full">
+                            0 Menu
+                        </span>
+                    </div>
+
+                    <!-- Form Tambah Menu Baru -->
+                    <div class="bg-white border border-cream-300 rounded-xl p-3 space-y-2">
+                        <div class="text-[11px] font-extrabold text-banana-900">+ Tambah Menu Baru</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input type="text" id="new-menu-name" placeholder="Nama menu makanan..." class="sm:col-span-6 px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-banana-700">
+                            <input type="number" id="new-menu-price" min="0" step="500" placeholder="Harga (Rp)" class="sm:col-span-3 px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-banana-700">
+                            <input type="text" id="new-menu-unit" placeholder="Satuan (/pcs)" value="/pcs" class="sm:col-span-3 px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-banana-700">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input type="text" id="new-menu-tag" placeholder="Label (opsional, misal: Baru / Lumer)" class="sm:col-span-8 px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-banana-700">
+                            <button type="button" onclick="addMenuItem()" class="sm:col-span-4 py-2 px-3 bg-banana-700 hover:bg-banana-800 text-white font-bold text-xs rounded-lg transition cursor-pointer flex items-center justify-center gap-1">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Tambah Menu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Menu Admin untuk Edit Harga, Hide/Unhide, dan Hapus -->
+                    <div id="admin-menu-manager-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Pengaturan Google Drive Storage (hamdanih85@gmail.com) -->
+                <div class="bg-cream-50 p-4 rounded-2xl border border-cream-300 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-banana-900 flex items-center gap-1.5">
+                            <i data-lucide="hard-drive" class="w-4 h-4 text-blue-700"></i>
+                            3. Storage Google Drive &amp; Sheets
+                        </h4>
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">
+                            hamdanih85@gmail.com
+                        </span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">URL Web App Google Apps Script</label>
+                        <input type="url" id="admin-gas-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2 bg-white border border-cream-300 rounded-xl text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-banana-700">
+                    </div>
+
+                    <details class="bg-white border border-cream-300 rounded-xl p-3 text-xs">
+                        <summary class="font-bold text-banana-800 cursor-pointer flex items-center justify-between">
+                            <span>Kode Google Apps Script Siap Pakai</span>
+                            <span class="text-[11px] text-terracotta-600 underline">Klik untuk buka/tutup</span>
+                        </summary>
+                        <div class="mt-2.5 space-y-2 text-stone-600 border-t border-cream-200 pt-2.5">
+                            <div class="relative">
+                                <button type="button" onclick="copyGasCode()" class="absolute top-2 right-2 bg-banana-700 hover:bg-banana-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow cursor-pointer flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3 h-3 text-gold-400"></i> Salin Kode Apps Script
+                                </button>
+                                <pre id="gas-script-code" class="bg-stone-900 text-cream-100 p-3 pt-8 rounded-xl text-[10px] font-mono overflow-x-auto max-h-44 leading-relaxed">function doGet(e) {
+  try {
+    var params = (e && e.parameter) ? e.parameter : {};
+    var filterPoDate = String(params.poDate || "").toLowerCase().replace(/\s+/g, " ").trim();
+    var filterPoIso = String(params.poIso || "").trim();
+    var ssName = "Rekap_Pesanan_Open_PO_Dapur_Mama";
+    var files = DriveApp.getFilesByName(ssName);
+    if (!files.hasNext()) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        orders: []
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+    var ss = SpreadsheetApp.open(files.next());
+    var sheet = ss.getSheets()[0];
+    var values = sheet.getDataRange().getValues();
+    var orders = [];
+    var seen = {};
+    for (var i = 1; i < values.length; i++) {
+      var row = values[i];
+      var orderId = String(row[1] || "").trim();
+      if (!orderId || seen[orderId]) continue;
+      var poDate = String(row[2] || "").trim();
+      var poIsoDate = String(row[3] || "").trim();
+      if (filterPoIso && poIsoDate && poIsoDate !== filterPoIso) continue;
+      if (!filterPoIso && filterPoDate && poDate.toLowerCase().replace(/\s+/g, " ").trim() !== filterPoDate) continue;
+      seen[orderId] = true;
+      orders.push({
+        orderId: orderId,
+        poDate: poDate,
+        poIsoDate: poIsoDate,
+        customerName: String(row[4] || ""),
+        customerWa: String(row[5] || ""),
+        delivery: String(row[6] || ""),
+        itemsSummary: String(row[8] || ""),
+        grandTotal: String(row[9] || ""),
+        paymentMethod: String(row[13] || "")
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      orders: orders
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var folderName = "Bukti_Pembayaran_Dapur_Mama";
+    var folders = DriveApp.getFoldersByName(folderName);
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+
+    var fileUrl = "";
+    if (data.imageBase64) {
+      var parts = data.imageBase64.split(",");
+      var mimeType = parts[0].match(/:(.*?);/)[1];
+      var bytes = Utilities.base64Decode(parts[1]);
+      var fileName = data.orderId + "_" + data.customerName.replace(/[^a-zA-Z0-9]/g, "_") + ".jpg";
+      var blob = Utilities.newBlob(bytes, mimeType, fileName);
+      var file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      fileUrl = file.getUrl();
+    }
+
+    var ssName = "Rekap_Pesanan_Open_PO_Dapur_Mama";
+    var files = DriveApp.getFilesByName(ssName);
+    var ss = files.hasNext() ? SpreadsheetApp.open(files.next()) : SpreadsheetApp.create(ssName);
+    var sheet = ss.getSheets()[0];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Waktu", "No Nota", "Tanggal PO", "ISO PO", "Nama", "No WA", "Delivery", "Alamat", "Menu", "Total", "Jenis Bayar", "Dibayar Sekarang", "Sisa", "Metode", "Link Bukti Drive"]);
+    }
+    sheet.appendRow([
+      new Date(), data.orderId, data.poDate, data.poIsoDate || "", data.customerName, data.customerWa,
+      data.delivery, data.address || "-", data.itemsSummary, data.grandTotal,
+      data.paymentType, data.payableNow, data.remainingAmount, data.paymentMethod, fileUrl
+    ]);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      fileUrl: fileUrl
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="saveAdminSettings()" class="flex-1 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-sm rounded-xl transition cursor-pointer">
+                        Simpan Pengaturan
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="px-4 py-3 bg-cream-200 hover:bg-cream-300 text-stone-700 font-bold text-sm rounded-xl transition cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 max-w-xs px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white bg-banana-900 border border-gold-400/50 transition"></div>
+
+    <script>
+        const SELLER_WA_NUMBER = "628811105517";
+        const ADMIN_PIN = "102025";
+        const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby5VnPULJo1LhJIMhIErUkNun0dzkTmSSqLSdP1V3WB4u2s9icjAJ_Cb3pSO8zf7PnhfA/exec";
+        const STORAGE_PO_KEY = "dapur_mama_po_date_v1";
+        const STORAGE_PO_ISO_KEY = "dapur_mama_po_iso_v1";
+        const STORAGE_CLOSE_PO_KEY = "dapur_mama_close_po_date_v1";
+        const STORAGE_CLOSE_PO_ISO_KEY = "dapur_mama_close_po_iso_v1";
+        const STORAGE_GAS_URL_KEY = "dapur_mama_gas_url_v1";
+        const STORAGE_ORDERS_KEY = "dapur_mama_orders_v1";
+        const STORAGE_AUTOSENT_KEY = "dapur_mama_autosent_2200_v1";
+        const STORAGE_MENU_KEY = "dapur_mama_menu_items_v1";
+
+        const DEFAULT_MENU_ITEMS = [
+            { id: 1, name: "Cireng Isi Ayam Suwir Original (Gurih)", price: 3000, unit: "/pcs", tag: "Best Seller", hidden: false },
+            { id: 2, name: "Cireng Isi Ayam Suwir Pedas", price: 3000, unit: "/pcs", tag: "Favorit Pedas", hidden: false },
+            { id: 3, name: "Cireng Isi Full Keju Lumer", price: 3000, unit: "/pcs", tag: "Lumer", hidden: false },
+            { id: 4, name: "Cireng Isi Ayam Suwir Pedas Keju Lumer", price: 4000, unit: "/pcs", tag: "Komplit", hidden: false },
+            { id: 5, name: "Dimsum Goreng Isi Keju Lumer", price: 25000, unit: "/box isi 10", tag: "Isi 10", hidden: false },
+            { id: 6, name: "Dimsum Goreng Isi Keju Lumer & Chili Oil", price: 27000, unit: "/box isi 10", tag: "Spesial", hidden: false },
+            { id: 7, name: "Cilok Bumbu Kacang", price: 15000, unit: "/box", tag: "Tradisional", hidden: false }
+        ];
+
+        function loadMenuItems() {
+            try {
+                const raw = localStorage.getItem(STORAGE_MENU_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.map(item => ({
+                            id: Number(item.id),
+                            name: String(item.name || ""),
+                            price: Math.max(0, Number(item.price) || 0),
+                            unit: String(item.unit || "/pcs"),
+                            tag: String(item.tag || "Menu"),
+                            hidden: Boolean(item.hidden)
+                        }));
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal membaca daftar menu tersimpan:", e);
+            }
+            return DEFAULT_MENU_ITEMS.map(item => ({ ...item }));
+        }
+
+        function saveMenuItems() {
+            try {
+                localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(MENU_ITEMS));
+            } catch (e) {
+                console.error("Gagal menyimpan daftar menu:", e);
+            }
+        }
+
+        let MENU_ITEMS = loadMenuItems();
+        let pendingDeleteMenuId = null;
+
+        const quantities = {};
+        MENU_ITEMS.forEach(item => { quantities[item.id] = 0; });
+
+        let proofImageDataUrl = null;
+        let proofFileName = "";
+        let autoSendTimerId = null;
+        let customerGpsCoords = null; // { lat, lng } jika customer mengambil titik GPS
+
+        function getVisibleMenuItems() {
+            return MENU_ITEMS.filter(item => !item.hidden);
+        }
+
+        // Cek apakah tanggal saat ini sudah memasuki atau melewati tanggal CLOSE PO
+        function isPoClosed() {
+            const closeIso = localStorage.getItem(STORAGE_CLOSE_PO_ISO_KEY) || "";
+            const closeDate = parseIsoDateLocal(closeIso);
+            if (!closeDate) return false;
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+            return todayStart.getTime() >= closeDate.getTime();
+        }
+
+        // Terapkan status kunci pada menu dan tombol pesan jika sudah masuk tanggal CLOSE PO
+        function applyPoClosedState() {
+            const closed = isPoClosed();
+            const badge = document.getElementById("po-status-badge");
+            const banner = document.getElementById("po-closed-banner");
+            const submitBtn = document.getElementById("submit-order-btn");
+
+            if (badge) {
+                badge.textContent = closed ? "PO Ditutup" : "PO Dibuka";
+                badge.className = closed
+                    ? "text-[11px] font-extrabold px-3 py-1 rounded-full bg-terracotta-600 text-white"
+                    : "text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white";
+            }
+
+            if (banner) {
+                banner.classList.toggle("hidden", !closed);
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = closed;
+                if (closed) {
+                    submitBtn.className = "w-full py-4 px-6 bg-stone-400 text-white font-extrabold text-base md:text-lg rounded-2xl shadow-none cursor-not-allowed flex items-center justify-center gap-2.5 opacity-75";
+                    setTextSafe("submit-btn-text", "Pemesanan Ditutup (Close PO)");
+                } else {
+                    submitBtn.className = "w-full py-4 px-6 bg-gradient-to-r from-terracotta-600 to-terracotta-500 hover:from-terracotta-700 hover:to-terracotta-600 active:scale-[0.99] text-white font-extrabold text-base md:text-lg rounded-2xl shadow-lg shadow-terracotta-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer";
+                    setTextSafe("submit-btn-text", "Pesan Sekarang");
+                }
+            }
+
+            MENU_ITEMS.forEach(item => {
+                const minusBtn = document.getElementById(`qty-minus-${item.id}`);
+                const inputEl = document.getElementById(`qty-input-${item.id}`);
+                const plusBtn = document.getElementById(`qty-plus-${item.id}`);
+                if (minusBtn) minusBtn.disabled = closed;
+                if (inputEl) inputEl.disabled = closed;
+                if (plusBtn) plusBtn.disabled = closed;
+            });
+        }
+
+        // Format tanggal lokal YYYY-MM-DD
+        function getLocalIsoDate(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        // Parsing string YYYY-MM-DD menjadi objek Date lokal (awal hari 00:00:00)
+        function parseIsoDateLocal(isoStr) {
+            if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+            const [y, m, d] = isoStr.split("-").map(Number);
+            return new Date(y, m - 1, d, 0, 0, 0, 0);
+        }
+
+        // Hitung tanggal reset otomatis H+1 dari tanggal PO (YYYY-MM-DD)
+        function getH3ResetIsoDate(poIsoStr) {
+            const baseDate = parseIsoDateLocal(poIsoStr);
+            if (!baseDate) return "";
+            const h1Date = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + 1, 0, 0, 0, 0);
+            return getLocalIsoDate(h1Date);
+        }
+
+        // Format tanggal Indonesia dari objek Date
+        function formatIndonesianDate(dateObj) {
+            const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            return `${days[dateObj.getDay()]}, ${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        // Render Ikon Lucide secara aman
+        function safeRenderIcons() {
+            if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+                lucide.createIcons();
+            }
+        }
+
+        // Helper set textContent aman
+        function setTextSafe(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        // Kelola daftar pesanan tersimpan
+        function getStoredOrders() {
+            try {
+                const raw = localStorage.getItem(STORAGE_ORDERS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveStoredOrders(orders) {
+            try {
+                localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+            } catch (e) {
+                console.error("Gagal menyimpan riwayat pesanan:", e);
+            }
+        }
+
+        // Parsing ringkasan teks menu dari Google Sheets (contoh: "Cireng Isi Ayam Suwir Original (Gurih) (2x), ...")
+        function parseItemsFromSummaryText(summaryText) {
+            const parsedItems = [];
+            if (!summaryText) return parsedItems;
+            const parts = String(summaryText).split(",");
+            parts.forEach(part => {
+                const trimmed = part.trim();
+                if (!trimmed) return;
+                const match = trimmed.match(/^(.*?)\s*\((\d+)\s*x\)$/i);
+                if (match) {
+                    const itemName = match[1].trim().toLowerCase();
+                    const qty = Number(match[2]) || 0;
+                    const menuDef = MENU_ITEMS.find(m => m.name.toLowerCase() === itemName || m.name.toLowerCase().includes(itemName));
+                    if (menuDef && qty > 0) {
+                        parsedItems.push({ id: menuDef.id, name: menuDef.name, qty, price: menuDef.price });
+                    }
+                }
+            });
+            return parsedItems;
+        }
+
+        // Sinkronisasi pesanan seluruh customer dari Google Sheets melalui Web App Apps Script
+        async function syncOrdersFromSheets(showFeedback = false) {
+            const gasUrl = (localStorage.getItem(STORAGE_GAS_URL_KEY) || "").trim() || DEFAULT_GAS_WEBAPP_URL;
+            if (!gasUrl) return;
+            try {
+                const activePoDate = document.getElementById("po-date-display")?.value || localStorage.getItem(STORAGE_PO_KEY) || "";
+                const activePoIso = localStorage.getItem(STORAGE_PO_ISO_KEY) || "";
+                const sep = gasUrl.includes("?") ? "&" : "?";
+                const query = `action=getOrders&poDate=${encodeURIComponent(activePoDate)}&poIso=${encodeURIComponent(activePoIso)}&_t=${Date.now()}`;
+                const resp = await fetch(`${gasUrl}${sep}${query}`, {
+                    method: "GET",
+                    mode: "cors",
+                    cache: "no-store"
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                if (data && data.status === "success" && Array.isArray(data.orders)) {
+                    const currentPoDate = activePoDate;
+                    const currentPoIso = activePoIso;
+                    const localOrders = getStoredOrders();
+                    const localByOrderId = new Map(localOrders.map(o => [o.orderId, o]));
+
+                    const mergedMap = new Map();
+                    localOrders.forEach(o => {
+                        if (o && o.orderId) mergedMap.set(o.orderId, o);
+                    });
+
+                    data.orders.forEach(row => {
+                        if (!row || !row.orderId) return;
+                        const cleanOrderId = String(row.orderId).trim();
+                        const existing = localByOrderId.get(cleanOrderId);
+                        const parsedItems = (existing && Array.isArray(existing.items) && existing.items.length > 0)
+                            ? existing.items
+                            : parseItemsFromSummaryText(row.itemsSummary);
+                        const rowPoText = String(row.poDate || "").trim();
+                        const rowPoIso = String(row.poIsoDate || "").trim();
+                        const matchesCurrentPo = (currentPoIso && rowPoIso && rowPoIso === currentPoIso) ||
+                            (currentPoDate && rowPoText.toLowerCase().replace(/\s+/g, " ").trim() === currentPoDate.toLowerCase().replace(/\s+/g, " ").trim());
+                        mergedMap.set(cleanOrderId, {
+                            orderId: cleanOrderId,
+                            poDate: rowPoText || currentPoDate,
+                            poIsoDate: rowPoIso || (matchesCurrentPo && currentPoIso ? currentPoIso : (existing?.poIsoDate || "")),
+                            createdAt: existing?.createdAt || new Date().toISOString(),
+                            items: parsedItems
+                        });
+                    });
+
+                    saveStoredOrders(Array.from(mergedMap.values()));
+                    checkAndRunAutoH3Reset();
+                    renderAdminProductionSummary();
+                    if (showFeedback) {
+                        showToast("Rekap pesanan dari Google Sheets berhasil disinkronkan!", "success");
+                    }
+                }
+            } catch (err) {
+                console.warn("Sinkronisasi rekap dari Google Sheets dilewati:", err);
+                if (showFeedback) {
+                    showToast("Gagal menarik rekap dari Sheets. Menampilkan data lokal.", "info");
+                }
+            }
+        }
+
+        // Jalankan reset otomatis pesanan/rekap setelah H+1 dari tanggal PO yang ditentukan
+        function checkAndRunAutoH3Reset() {
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY);
+            const resetIso = getH3ResetIsoDate(poIso);
+            if (!poIso || !resetIso) return false;
+
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+            const resetDateObj = parseIsoDateLocal(resetIso);
+            if (!resetDateObj) return false;
+
+            if (todayStart.getTime() >= resetDateObj.getTime()) {
+                const orders = getStoredOrders();
+                const remainingOrders = orders.filter(ord => {
+                    if (ord.poIsoDate) {
+                        return ord.poIsoDate !== poIso;
+                    }
+                    const currentPoText = document.getElementById("po-date-display")?.value || localStorage.getItem(STORAGE_PO_KEY) || "";
+                    return ord.poDate !== currentPoText;
+                });
+
+                if (remainingOrders.length !== orders.length) {
+                    saveStoredOrders(remainingOrders);
+                    localStorage.removeItem(STORAGE_AUTOSENT_KEY);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Perbarui informasi status jadwal reset otomatis H+1 di Panel Admin
+        function updateH3ResetStatusUI() {
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY);
+            const resetIso = getH3ResetIsoDate(poIso);
+            const infoEl = document.getElementById("admin-h3-reset-info");
+            if (!infoEl) return;
+
+            if (!resetIso) {
+                infoEl.textContent = "Reset otomatis H+1: Tanggal PO belum terkalenderisasi.";
+                return;
+            }
+
+            const resetDateObj = parseIsoDateLocal(resetIso);
+            const resetFormatted = resetDateObj ? formatIndonesianDate(resetDateObj) : resetIso;
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+
+            if (resetDateObj && todayStart.getTime() >= resetDateObj.getTime()) {
+                infoEl.textContent = `Reset otomatis H+1: Aktif (jadwal reset ${resetFormatted} pukul 00:00 — rekap periode lama otomatis dibersihkan).`;
+            } else {
+                infoEl.textContent = `Reset otomatis H+1: Dijadwalkan otomatis pada ${resetFormatted} pukul 00:00 (tanpa reset manual).`;
+            }
+        }
+
+        // Hitung total pcs/jumlah dan total harga per item pada tanggal PO tertentu
+        function aggregateQuantitiesForPoDate(poDate, poIso = "") {
+            const totals = {};
+            const revenueByItem = {};
+            let grandTotalRevenue = 0;
+
+            MENU_ITEMS.forEach(item => {
+                totals[item.id] = 0;
+                revenueByItem[item.id] = 0;
+            });
+
+            const orders = getStoredOrders().filter(ord => {
+                if (poIso && ord.poIsoDate) {
+                    return ord.poIsoDate === poIso;
+                }
+                return ord.poDate === poDate;
+            });
+
+            orders.forEach(ord => {
+                if (Array.isArray(ord.items)) {
+                    ord.items.forEach(it => {
+                        const menuDef = MENU_ITEMS.find(m => m.id === it.id);
+                        const qty = Number(it.qty) || 0;
+                        const unitPrice = menuDef ? menuDef.price : (Number(it.price) || 0);
+                        if (typeof totals[it.id] !== "undefined") {
+                            totals[it.id] += qty;
+                            revenueByItem[it.id] += qty * unitPrice;
+                            grandTotalRevenue += qty * unitPrice;
+                        }
+                    });
+                }
+            });
+
+            return {
+                orderCount: orders.length,
+                totals,
+                revenueByItem,
+                grandTotalRevenue
+            };
+        }
+
+        // Render daftar manajemen menu di Panel Admin (Tambah, Edit Harga, Hide/Unhide, Hapus)
+        function renderAdminMenuManager() {
+            const listEl = document.getElementById("admin-menu-manager-list");
+            const activeCount = getVisibleMenuItems().length;
+            setTextSafe("admin-menu-count-badge", `${activeCount} Aktif / ${MENU_ITEMS.length} Total`);
+            if (!listEl) return;
+
+            if (MENU_ITEMS.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-4 text-xs text-stone-500 bg-white rounded-xl border border-dashed border-cream-300">Belum ada menu makanan. Silakan tambahkan menu di atas.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = MENU_ITEMS.map((item, idx) => {
+                const isConfirmDelete = pendingDeleteMenuId === item.id;
+                return `
+                    <div class="bg-white border ${item.hidden ? "border-amber-300 bg-amber-50/40" : "border-cream-300"} rounded-xl p-3 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-extrabold text-banana-900">#${idx + 1}</span>
+                                    <span class="text-xs font-bold ${item.hidden ? "line-through text-stone-400" : "text-stone-800"}">${item.name}</span>
+                                    ${item.hidden
+                                        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Disembunyikan</span>`
+                                        : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Tampil</span>`
+                                    }
+                                </div>
+                                <div class="text-[11px] text-stone-500 mt-0.5">Satuan: <strong>${item.unit}</strong> &bull; Label: ${item.tag || "-"}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <div class="flex items-center gap-1.5 flex-1 min-w-[155px]">
+                                <span class="text-[11px] font-bold text-stone-600">Rp</span>
+                                <input type="number" id="admin-edit-price-${item.id}" min="0" step="500" value="${item.price}" class="w-full px-2.5 py-1.5 bg-cream-50 border border-cream-300 rounded-lg text-xs font-extrabold text-banana-900 focus:outline-none focus:ring-2 focus:ring-banana-700">
+                                <button type="button" onclick="updateMenuPrice(${item.id})" class="px-2.5 py-1.5 bg-banana-700 hover:bg-banana-800 text-white text-[11px] font-bold rounded-lg transition cursor-pointer shrink-0">
+                                    Simpan Harga
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="toggleHideMenu(${item.id})" class="px-2.5 py-1.5 ${item.hidden ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-amber-100 hover:bg-amber-200 text-amber-900"} text-[11px] font-bold rounded-lg transition cursor-pointer">
+                                    ${item.hidden ? "Tampilkan" : "Hide"}
+                                </button>
+                                ${isConfirmDelete
+                                    ? `<button type="button" onclick="confirmDeleteMenu(${item.id})" class="px-2.5 py-1.5 bg-terracotta-700 hover:bg-terracotta-800 text-white text-[11px] font-extrabold rounded-lg transition cursor-pointer">Yakin Hapus?</button>
+                                       <button type="button" onclick="cancelDeleteMenu()" class="px-2 py-1.5 bg-stone-200 hover:bg-stone-300 text-stone-700 text-[11px] font-bold rounded-lg transition cursor-pointer">Batal</button>`
+                                    : `<button type="button" onclick="requestDeleteMenu(${item.id})" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold rounded-lg transition cursor-pointer">Hapus</button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Tambah menu baru dari Panel Admin
+        function addMenuItem() {
+            const nameInput = document.getElementById("new-menu-name");
+            const priceInput = document.getElementById("new-menu-price");
+            const unitInput = document.getElementById("new-menu-unit");
+            const tagInput = document.getElementById("new-menu-tag");
+
+            const name = (nameInput?.value || "").trim();
+            const price = Math.max(0, parseInt(priceInput?.value || "0", 10) || 0);
+            const unit = (unitInput?.value || "/pcs").trim() || "/pcs";
+            const tag = (tagInput?.value || "Menu").trim() || "Menu";
+
+            if (!name) {
+                showToast("Nama menu makanan wajib diisi.", "error");
+                return;
+            }
+            if (price <= 0) {
+                showToast("Harga menu harus lebih dari Rp 0.", "error");
+                return;
+            }
+
+            const nextId = MENU_ITEMS.reduce((maxId, item) => Math.max(maxId, Number(item.id) || 0), 0) + 1;
+            MENU_ITEMS.push({
+                id: nextId,
+                name,
+                price,
+                unit: unit.startsWith("/") ? unit : `/${unit}`,
+                tag,
+                hidden: false
+            });
+            quantities[nextId] = 0;
+
+            saveMenuItems();
+            if (nameInput) nameInput.value = "";
+            if (priceInput) priceInput.value = "";
+            if (unitInput) unitInput.value = "/pcs";
+            if (tagInput) tagInput.value = "";
+
+            renderMenuList();
+            recalculateTotals();
+            renderAdminMenuManager();
+            renderAdminProductionSummary();
+            safeRenderIcons();
+            showToast(`Menu "${name}" berhasil ditambahkan!`, "success");
+        }
+
+        // Edit harga menu dari Panel Admin
+        function updateMenuPrice(id) {
+            const inputEl = document.getElementById(`admin-edit-price-${id}`);
+            if (!inputEl) return;
+            const newPrice = Math.max(0, parseInt(inputEl.value || "0", 10) || 0);
+            if (newPrice <= 0) {
+                showToast("Harga menu harus lebih dari Rp 0.", "error");
+                return;
+            }
+
+            const target = MENU_ITEMS.find(item => item.id === id);
+            if (!target) return;
+
+            target.price = newPrice;
+            saveMenuItems();
+            renderMenuList();
+            recalculateTotals();
+            renderAdminMenuManager();
+            renderAdminProductionSummary();
+            showToast(`Harga "${target.name}" diperbarui ke ${formatRupiah(newPrice)}.`, "success");
+        }
+
+        // Sembunyikan / tampilkan menu dari tampilan customer
+        function toggleHideMenu(id) {
+            const target = MENU_ITEMS.find(item => item.id === id);
+            if (!target) return;
+
+            target.hidden = !target.hidden;
+            if (target.hidden) {
+                quantities[target.id] = 0;
+            }
+
+            saveMenuItems();
+            renderMenuList();
+            recalculateTotals();
+            renderAdminMenuManager();
+            safeRenderIcons();
+            showToast(
+                target.hidden
+                    ? `Menu "${target.name}" disembunyikan dari customer.`
+                    : `Menu "${target.name}" ditampilkan kembali ke customer.`,
+                "info"
+            );
+        }
+
+        function requestDeleteMenu(id) {
+            pendingDeleteMenuId = id;
+            renderAdminMenuManager();
+        }
+
+        function cancelDeleteMenu() {
+            pendingDeleteMenuId = null;
+            renderAdminMenuManager();
+        }
+
+        function confirmDeleteMenu(id) {
+            const idx = MENU_ITEMS.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            const removedName = MENU_ITEMS[idx].name;
+            MENU_ITEMS.splice(idx, 1);
+            delete quantities[id];
+            pendingDeleteMenuId = null;
+
+            saveMenuItems();
+            renderMenuList();
+            recalculateTotals();
+            renderAdminMenuManager();
+            renderAdminProductionSummary();
+            safeRenderIcons();
+            showToast(`Menu "${removedName}" berhasil dihapus.`, "success");
+        }
+
+        // Render daftar menu makanan pada tampilan customer (hanya menu yang tidak di-hide)
+        function renderMenuList() {
+            const container = document.getElementById("menu-list-container");
+            if (!container) return;
+
+            const visibleItems = getVisibleMenuItems();
+            if (visibleItems.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-sm text-stone-500">
+                        Belum ada menu makanan yang tersedia saat ini.
+                    </div>
+                `;
+                return;
+            }
+
+            const closed = isPoClosed();
+            container.innerHTML = visibleItems.map((item, idx) => {
+                const qty = quantities[item.id] || 0;
+                const subtotal = qty * item.price;
+                return `
+                    <div class="p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-cream-50/70 transition">
+                        <div class="space-y-1 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-banana-100 text-banana-800">${idx + 1}</span>
+                                <h3 class="font-bold text-sm md:text-base text-stone-900">${item.name}</h3>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-400/25 text-banana-900 border border-gold-500/30">${item.tag}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs md:text-sm">
+                                <span class="font-extrabold text-terracotta-600">${formatRupiah(item.price)}</span>
+                                <span class="text-stone-500">${item.unit}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-cream-200">
+                            <div class="text-left sm:text-right">
+                                <div class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Subtotal</div>
+                                <div id="subtotal-item-${item.id}" class="text-xs md:text-sm font-extrabold text-banana-900">${formatRupiah(subtotal)}</div>
+                            </div>
+
+                            <div class="flex items-center bg-cream-100 border border-cream-300 rounded-xl p-1">
+                                <button type="button" id="qty-minus-${item.id}" ${closed ? "disabled" : ""} onclick="updateQty(${item.id}, -1)" aria-label="Kurangi ${item.name}" class="w-8 h-8 rounded-lg bg-white hover:bg-cream-200 disabled:opacity-50 disabled:cursor-not-allowed text-banana-900 font-extrabold flex items-center justify-center shadow-2xs transition cursor-pointer">
+                                    -
+                                </button>
+                                <input type="number" id="qty-input-${item.id}" ${closed ? "disabled" : ""} min="0" value="${qty}" oninput="setQty(${item.id}, this.value)" aria-label="Jumlah ${item.name}" class="w-12 text-center bg-transparent font-extrabold text-sm text-stone-900 disabled:opacity-50 focus:outline-none">
+                                <button type="button" id="qty-plus-${item.id}" ${closed ? "disabled" : ""} onclick="updateQty(${item.id}, 1)" aria-label="Tambah ${item.name}" class="w-8 h-8 rounded-lg bg-banana-700 hover:bg-banana-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold flex items-center justify-center shadow-2xs transition cursor-pointer">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Format label satuan pcs/box untuk ringkasan produksi
+        function formatUnitLabel(item, qty) {
+            if (item.unit && item.unit.includes("/box")) {
+                return `${qty} box`;
+            }
+            return `${qty} pcs`;
+        }
+
+        // Susun pesan WhatsApp yang berisi total per produk dan Grand Total untuk tanggal PO tersebut
+        function buildProductionOnlyWhatsAppMessage(poDate) {
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY) || "";
+            const { totals, grandTotalRevenue } = aggregateQuantitiesForPoDate(poDate, poIso);
+            const lines = MENU_ITEMS.map(item => {
+                const qty = totals[item.id] || 0;
+                return `${item.name}: ${formatUnitLabel(item, qty)}`;
+            });
+
+            return `REKAP TOTAL PESANAN OPEN PO (${poDate})\n` +
+                `----------------------------------\n` +
+                lines.join("\n") +
+                `\n----------------------------------\n` +
+                `Grand Total: ${formatRupiah(grandTotalRevenue)}`;
+        }
+
+        // Render ringkasan total per produk & total harga di Panel Admin
+        function renderAdminProductionSummary() {
+            checkAndRunAutoH3Reset();
+
+            const poDate = document.getElementById("po-date-display")?.value || localStorage.getItem(STORAGE_PO_KEY) || "-";
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY) || "";
+            const { orderCount, totals, revenueByItem, grandTotalRevenue } = aggregateQuantitiesForPoDate(poDate, poIso);
+
+            setTextSafe("admin-recap-po-date", poDate);
+            setTextSafe("admin-recap-order-count", String(orderCount));
+            updateH3ResetStatusUI();
+
+            const listEl = document.getElementById("admin-production-summary-list");
+            if (listEl) {
+                const rowsHtml = MENU_ITEMS.map(item => {
+                    const qty = totals[item.id] || 0;
+                    const itemTotal = revenueByItem[item.id] || 0;
+                    return `
+                        <div class="flex items-center justify-between gap-2 py-1.5 border-b border-cream-100">
+                            <div class="min-w-0">
+                                <div class="text-stone-700 font-medium truncate">${item.name}</div>
+                                <div class="text-[11px] font-extrabold text-banana-900">${formatUnitLabel(item, qty)}</div>
+                            </div>
+                            <span class="font-extrabold text-terracotta-700 whitespace-nowrap">${formatRupiah(itemTotal)}</span>
+                        </div>
+                    `;
+                }).join("");
+
+                const grandTotalHtml = `
+                    <div class="flex items-center justify-between gap-2 pt-2 mt-1">
+                        <span class="font-extrabold text-banana-900">Grand Total Harga Pesanan</span>
+                        <span class="text-sm font-black text-terracotta-600 whitespace-nowrap">${formatRupiah(grandTotalRevenue)}</span>
+                    </div>
+                `;
+
+                listEl.innerHTML = rowsHtml + grandTotalHtml;
+            }
+
+            updateAutoSendStatusUI(poDate);
+        }
+
+        // Perbarui status badge jadwal otomatis jam 22:00
+        function updateAutoSendStatusUI(poDate) {
+            const sentKey = `${poDate}__22:00`;
+            const isSent = localStorage.getItem(STORAGE_AUTOSENT_KEY) === sentKey;
+            const badge = document.getElementById("auto-recap-status-badge");
+            if (badge) {
+                badge.textContent = isSent ? "Auto WA 22:00: Terpicu" : "Auto WA 22:00: Siaga";
+                badge.className = isSent
+                    ? "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800"
+                    : "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-banana-100 text-banana-800";
+            }
+        }
+
+        // Kirim atau buka WhatsApp rekap total pcs & grand total ke 08811105517
+        function sendProductionRecapNow(isAutoTrigger = false) {
+            const poDate = document.getElementById("po-date-display")?.value || localStorage.getItem(STORAGE_PO_KEY) || "-";
+            const msg = buildProductionOnlyWhatsAppMessage(poDate);
+            const waUrl = `https://wa.me/${SELLER_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+            const fallbackLink = document.getElementById("admin-direct-wa-fallback-link");
+            if (fallbackLink) {
+                fallbackLink.href = waUrl;
+                fallbackLink.classList.remove("hidden");
+            }
+
+            const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+            if (!opened && !isAutoTrigger) {
+                showToast("Pop-up diblokir browser. Gunakan tautan WhatsApp di bawah tombol.", "info");
+            } else if (!isAutoTrigger) {
+                showToast("Membuka WhatsApp rekap produksi ke 08811105517...", "success");
+            }
+        }
+
+        // Format angka ke mata uang Rupiah
+        function formatRupiah(amount) {
+            const num = Math.round(Number(amount) || 0);
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        // Tampilkan pesan toast ringan
+        let toastTimeoutId = null;
+        function showToast(message, type = "info") {
+            const toast = document.getElementById("toast-notification");
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = "fixed bottom-5 right-5 z-50 max-w-xs px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white border transition ";
+            if (type === "error") {
+                toast.className += "bg-terracotta-700 border-terracotta-500";
+            } else if (type === "success") {
+                toast.className += "bg-banana-800 border-gold-400";
+            } else {
+                toast.className += "bg-stone-800 border-stone-600";
+            }
+            if (toastTimeoutId) clearTimeout(toastTimeoutId);
+            toastTimeoutId = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
+        }
+
+        // Pemantau otomatis setiap 30 detik: reset H+1 & kirim rekap WA jam 22:00 pada tanggal PO
+        function checkScheduled2200Recap() {
+            const wasReset = checkAndRunAutoH3Reset();
+            if (wasReset) {
+                renderAdminProductionSummary();
+            }
+
+            const now = new Date();
+            const todayIso = getLocalIsoDate(now);
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY) || "";
+            const poDate = document.getElementById("po-date-display")?.value || localStorage.getItem(STORAGE_PO_KEY) || "";
+
+            if (poIso && todayIso === poIso && now.getHours() >= 22) {
+                const sentKey = `${poDate}__22:00`;
+                if (localStorage.getItem(STORAGE_AUTOSENT_KEY) !== sentKey) {
+                    localStorage.setItem(STORAGE_AUTOSENT_KEY, sentKey);
+                    updateAutoSendStatusUI(poDate);
+                    sendProductionRecapNow(true);
+                }
+            }
+        }
+
+        // 1. Inisialisasi Tanggal Open PO & Close PO (Read-only untuk customer)
+        function initPoDate() {
+            const poInput = document.getElementById("po-date-display");
+            const closePoInput = document.getElementById("close-po-date-display");
+            if (!poInput) return;
+
+            let openDateObj = null;
+            const saved = localStorage.getItem(STORAGE_PO_KEY);
+            const savedIso = localStorage.getItem(STORAGE_PO_ISO_KEY);
+
+            if (saved) {
+                poInput.value = saved;
+                if (savedIso) {
+                    openDateObj = parseIsoDateLocal(savedIso);
+                } else {
+                    const today = new Date();
+                    localStorage.setItem(STORAGE_PO_ISO_KEY, getLocalIsoDate(today));
+                    openDateObj = today;
+                }
+            } else {
+                const now = new Date();
+                const diffToSat = (6 - now.getDay() + 7) % 7 || 7;
+                const nextSat = new Date(now);
+                nextSat.setDate(now.getDate() + diffToSat);
+                const formatted = formatIndonesianDate(nextSat);
+                poInput.value = formatted;
+                localStorage.setItem(STORAGE_PO_KEY, formatted);
+                localStorage.setItem(STORAGE_PO_ISO_KEY, getLocalIsoDate(nextSat));
+                openDateObj = nextSat;
+            }
+
+            if (closePoInput) {
+                const savedClose = localStorage.getItem(STORAGE_CLOSE_PO_KEY);
+                if (savedClose) {
+                    closePoInput.value = savedClose;
+                } else if (openDateObj) {
+                    const defaultClose = new Date(openDateObj.getFullYear(), openDateObj.getMonth(), openDateObj.getDate() - 1);
+                    const formattedClose = formatIndonesianDate(defaultClose);
+                    closePoInput.value = formattedClose;
+                    localStorage.setItem(STORAGE_CLOSE_PO_KEY, formattedClose);
+                    localStorage.setItem(STORAGE_CLOSE_PO_ISO_KEY, getLocalIsoDate(defaultClose));
+                }
+            }
+        }
+
+        function updateQty(id, delta) {
+            if (isPoClosed()) {
+                showToast("Pemesanan sudah ditutup (Close PO).", "error");
+                return;
+            }
+            const next = Math.max(0, (quantities[id] || 0) + delta);
+            setQty(id, next);
+        }
+
+        function setQty(id, val) {
+            if (isPoClosed()) {
+                const input = document.getElementById(`qty-input-${id}`);
+                if (input) input.value = quantities[id] || 0;
+                showToast("Pemesanan sudah ditutup (Close PO).", "error");
+                return;
+            }
+            let parsed = parseInt(val, 10);
+            if (isNaN(parsed) || parsed < 0) parsed = 0;
+            quantities[id] = parsed;
+            const input = document.getElementById(`qty-input-${id}`);
+            if (input && parseInt(input.value, 10) !== parsed) {
+                input.value = parsed;
+            }
+            recalculateTotals();
+        }
+
+        function getSelectedPaymentType() {
+            const el = document.querySelector('input[name="payment_type"]:checked');
+            return el ? el.value : "DP 30%";
+        }
+
+        function getSelectedPaymentMethod() {
+            const el = document.querySelector('input[name="payment_method"]:checked');
+            return el ? el.value : "Transfer BCA";
+        }
+
+        // 3. Kalkulasi Otomatis Subtotal, Total Pesanan, DP 30% / Pelunasan 100%
+        function recalculateTotals() {
+            let grandTotal = 0;
+            let totalCount = 0;
+            const selected = [];
+
+            getVisibleMenuItems().forEach(item => {
+                const qty = quantities[item.id] || 0;
+                const sub = qty * item.price;
+                grandTotal += sub;
+                totalCount += qty;
+                setTextSafe(`subtotal-item-${item.id}`, formatRupiah(sub));
+                if (qty > 0) selected.push({ ...item, qty, sub });
+            });
+
+            const payType = getSelectedPaymentType();
+            const isFull = payType === "Pelunasan 100%";
+            const payableNow = isFull ? grandTotal : Math.round(grandTotal * 0.3);
+            const remaining = isFull ? 0 : Math.max(0, grandTotal - payableNow);
+
+            setTextSafe("total-items-badge", `${totalCount} Item`);
+            setTextSafe("grand-total-display", formatRupiah(grandTotal));
+            setTextSafe("payable-now-display", formatRupiah(payableNow));
+            setTextSafe("remaining-amount-display", formatRupiah(remaining));
+            setTextSafe("mobile-total-text", formatRupiah(grandTotal));
+            setTextSafe("mobile-dp-text", formatRupiah(payableNow));
+
+            const summaryBox = document.getElementById("selected-items-summary");
+            if (summaryBox) {
+                if (selected.length === 0) {
+                    summaryBox.innerHTML = `
+                        <div class="text-center py-6 bg-cream-50 rounded-2xl border border-dashed border-cream-300">
+                            <p class="text-sm text-stone-500 font-medium">Belum ada menu yang dipilih</p>
+                            <p class="text-xs text-stone-400 mt-0.5">Tambahkan jumlah menu di samping</p>
+                        </div>
+                    `;
+                } else {
+                    summaryBox.innerHTML = selected.map(item => `
+                        <div class="flex items-start justify-between gap-2 bg-cream-50 px-3 py-2 rounded-xl border border-cream-200 text-xs">
+                            <div>
+                                <div class="font-bold text-stone-800">${item.name}</div>
+                                <div class="text-stone-500">${item.qty} x ${formatRupiah(item.price)}</div>
+                            </div>
+                            <div class="font-extrabold text-banana-900 whitespace-nowrap">${formatRupiah(item.sub)}</div>
+                        </div>
+                    `).join("");
+                }
+            }
+        }
+
+        function handlePaymentTypeChange() {
+            const isFull = getSelectedPaymentType() === "Pelunasan 100%";
+            setTextSafe("payment-badge-label", isFull ? "Pelunasan 100%" : "Wajib DP 30%");
+            setTextSafe("payment-sub-label", isFull ? "Pembayaran penuh langsung lunas" : "Minimal tanda jadi pesanan");
+            setTextSafe("remaining-label-text", isFull ? "Sisa Pelunasan (0%):" : "Sisa Pelunasan (70%):");
+            setTextSafe("mobile-pay-label", isFull ? "Pelunasan 100%:" : "Wajib DP 30%:");
+            setTextSafe("upload-proof-label", isFull ? "Unggah Foto Bukti Transfer (Pelunasan 100%)" : "Unggah Foto Bukti Transfer (DP 30%)");
+            setTextSafe("upload-placeholder-title", isFull ? "Klik untuk unggah foto bukti transfer Pelunasan 100%" : "Klik untuk unggah foto bukti transfer DP 30%");
+            setTextSafe("error-proof-text", isFull ? "Mohon unggah bukti transfer Pelunasan 100% terlebih dahulu." : "Mohon unggah bukti transfer DP 30% terlebih dahulu.");
+            recalculateTotals();
+        }
+
+        function handleDeliveryChange() {
+            const selected = document.querySelector('input[name="delivery_option"]:checked');
+            const wrapper = document.getElementById("delivery-address-wrapper");
+            document.getElementById("error-delivery")?.classList.add("hidden");
+            if (wrapper) {
+                if (selected && selected.value === "Diantar") {
+                    wrapper.classList.remove("hidden");
+                    updateGoogleMapsPreviewUI();
+                } else {
+                    wrapper.classList.add("hidden");
+                }
+            }
+        }
+
+        // Bangun link Google Maps dari koordinat GPS akurat atau fallback dari teks alamat
+        function getCustomerGoogleMapsInfo(addressText = "") {
+            if (customerGpsCoords && typeof customerGpsCoords.lat === "number" && typeof customerGpsCoords.lng === "number") {
+                const lat = customerGpsCoords.lat.toFixed(6);
+                const lng = customerGpsCoords.lng.toFixed(6);
+                return {
+                    url: `https://maps.google.com/?q=${lat},${lng}`,
+                    isGps: true
+                };
+            }
+            const cleanAddr = (addressText || "").trim();
+            if (cleanAddr) {
+                return {
+                    url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanAddr)}`,
+                    isGps: false
+                };
+            }
+            return { url: "", isGps: false };
+        }
+
+        function updateGoogleMapsPreviewUI() {
+            const addr = (document.getElementById("customer-address")?.value || "").trim();
+            const info = getCustomerGoogleMapsInfo(addr);
+            const previewBox = document.getElementById("maps-link-preview-box");
+            const badge = document.getElementById("maps-source-badge");
+            const anchor = document.getElementById("maps-preview-anchor");
+            const linkText = document.getElementById("maps-link-text");
+
+            if (!previewBox) return;
+
+            if (info.url) {
+                previewBox.classList.remove("hidden");
+                if (badge) {
+                    badge.textContent = info.isGps
+                        ? "Titik GPS Akurat Terkunci"
+                        : "Link Google Maps dari Alamat Ketikan";
+                    badge.className = info.isGps
+                        ? "font-extrabold text-emerald-700"
+                        : "font-extrabold text-banana-800";
+                }
+                if (anchor) anchor.href = info.url;
+                if (linkText) linkText.textContent = info.url;
+            } else {
+                previewBox.classList.add("hidden");
+            }
+        }
+
+        function handleAddressInputChange() {
+            document.getElementById("error-address")?.classList.add("hidden");
+            updateGoogleMapsPreviewUI();
+        }
+
+        function captureCustomerGpsLocation() {
+            if (!navigator.geolocation) {
+                showToast("Browser tidak mendukung GPS. Link Maps tetap dibuat dari alamat.", "error");
+                return;
+            }
+
+            const btn = document.getElementById("get-gps-btn");
+            if (btn) btn.disabled = true;
+            setTextSafe("get-gps-btn-text", "Mendeteksi GPS...");
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    customerGpsCoords = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude
+                    };
+                    if (btn) btn.disabled = false;
+                    setTextSafe("get-gps-btn-text", "Perbarui Titik GPS");
+                    updateGoogleMapsPreviewUI();
+                    showToast("Titik lokasi GPS rumah berhasil dikunci untuk kurir!", "success");
+                },
+                (err) => {
+                    if (btn) btn.disabled = false;
+                    setTextSafe("get-gps-btn-text", "Ambil Titik Lokasi GPS");
+                    let msg = "Gagal mengambil GPS. Pastikan izin lokasi aktif, atau ketik alamat lengkap.";
+                    if (err && err.code === 1) {
+                        msg = "Izin lokasi ditolak browser. Aktifkan GPS atau ketik alamat lengkap.";
+                    }
+                    showToast(msg, "error");
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+        }
+
+        function handlePaymentMethodChange() {
+            const method = getSelectedPaymentMethod();
+            const isTunai = method === "Tunai";
+            const uploadSection = document.getElementById("upload-proof-section");
+            const star = document.getElementById("proof-required-star");
+            document.getElementById("error-proof")?.classList.add("hidden");
+            if (uploadSection) {
+                uploadSection.classList.toggle("hidden", isTunai);
+            }
+            if (star) {
+                star.style.display = isTunai ? "none" : "inline";
+            }
+        }
+
+        function copyRekening() {
+            const temp = document.createElement("input");
+            temp.value = "4930339879";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                setTextSafe("copy-btn-text", "Tersalin!");
+                showToast("No. Rek BCA 4930339879 berhasil disalin!", "success");
+                setTimeout(() => setTextSafe("copy-btn-text", "Salin No. Rek"), 2000);
+            } catch (e) {
+                showToast("Salin manual: 4930339879", "error");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Unggah & Kompresi Foto Bukti Transfer
+        function handleProofUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                showToast("Harap pilih file gambar (JPG, PNG, WEBP).", "error");
+                return;
+            }
+            proofFileName = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 1024;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    proofImageDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+                    const prevImg = document.getElementById("dp-proof-preview");
+                    if (prevImg) prevImg.src = proofImageDataUrl;
+                    setTextSafe("dp-proof-filename", proofFileName);
+                    document.getElementById("upload-placeholder")?.classList.add("hidden");
+                    document.getElementById("upload-preview-container")?.classList.remove("hidden");
+                    document.getElementById("error-proof")?.classList.add("hidden");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeProofImage(event) {
+            if (event) event.stopPropagation();
+            proofImageDataUrl = null;
+            proofFileName = "";
+            const inp = document.getElementById("dp-proof-input");
+            if (inp) inp.value = "";
+            document.getElementById("upload-placeholder")?.classList.remove("hidden");
+            document.getElementById("upload-preview-container")?.classList.add("hidden");
+        }
+
+        function scrollToPayment() {
+            document.getElementById("upload-proof-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // 4. Submit Pesanan, Upload Bukti ke Google Drive, Cetak Struk & WA Penjual
+        async function submitOrder() {
+            if (isPoClosed()) {
+                showToast("Mohon maaf, pemesanan Open PO sudah ditutup (Close PO).", "error");
+                applyPoClosedState();
+                return;
+            }
+            const customerName = (document.getElementById("customer-name")?.value || "").trim();
+            const customerWa = (document.getElementById("customer-wa")?.value || "").trim();
+            const deliveryChecked = document.querySelector('input[name="delivery_option"]:checked');
+            const delivery = deliveryChecked ? deliveryChecked.value : "";
+            const address = (document.getElementById("customer-address")?.value || "").trim();
+            const mapsInfo = delivery === "Diantar" ? getCustomerGoogleMapsInfo(address) : { url: "", isGps: false };
+            const paymentType = getSelectedPaymentType();
+            const paymentMethod = getSelectedPaymentMethod();
+            const poDate = document.getElementById("po-date-display")?.value || "-";
+
+            ["error-name", "error-wa", "error-delivery", "error-address", "error-proof"].forEach(id => {
+                document.getElementById(id)?.classList.add("hidden");
+            });
+
+            let hasError = false;
+            if (!customerName) { document.getElementById("error-name")?.classList.remove("hidden"); hasError = true; }
+            if (!customerWa) { document.getElementById("error-wa")?.classList.remove("hidden"); hasError = true; }
+            if (!delivery) { document.getElementById("error-delivery")?.classList.remove("hidden"); hasError = true; }
+            if (delivery === "Diantar" && !address) { document.getElementById("error-address")?.classList.remove("hidden"); hasError = true; }
+
+            const orderedItems = [];
+            let grandTotal = 0;
+            getVisibleMenuItems().forEach(item => {
+                const qty = quantities[item.id] || 0;
+                if (qty > 0) {
+                    const sub = qty * item.price;
+                    grandTotal += sub;
+                    orderedItems.push({ ...item, qty, sub });
+                }
+            });
+
+            if (orderedItems.length === 0) {
+                showToast("Pilih minimal 1 menu makanan terlebih dahulu!", "error");
+                document.getElementById("menu-list-container")?.scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+
+            if (paymentMethod === "Transfer BCA" && !proofImageDataUrl) {
+                document.getElementById("error-proof")?.classList.remove("hidden");
+                hasError = true;
+            }
+
+            if (hasError) {
+                showToast("Mohon lengkapi kolom yang wajib diisi.", "error");
+                return;
+            }
+
+            const isFull = paymentType === "Pelunasan 100%";
+            const payableNow = isFull ? grandTotal : Math.round(grandTotal * 0.3);
+            const remainingAmount = isFull ? 0 : Math.max(0, grandTotal - payableNow);
+
+            const now = new Date();
+            const timestampStr = now.toLocaleString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+            const orderId = "DM-" + now.getFullYear().toString().slice(-2) +
+                            String(now.getMonth() + 1).padStart(2, "0") +
+                            String(now.getDate()).padStart(2, "0") + "-" +
+                            String(Math.floor(100 + Math.random() * 900));
+
+            // Catat pesanan ke penyimpanan lokal untuk rekap total pcs & total harga per PO
+            const poIso = localStorage.getItem(STORAGE_PO_ISO_KEY) || getLocalIsoDate(now);
+            const existingOrders = getStoredOrders();
+            existingOrders.push({
+                orderId,
+                poDate,
+                poIsoDate: poIso,
+                createdAt: now.toISOString(),
+                items: orderedItems.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price }))
+            });
+            saveStoredOrders(existingOrders);
+
+            // Susun Format Pesan WhatsApp ke 08811105517
+            function buildOrderWhatsAppMessage(currentDriveUrl = "") {
+                const itemsWaText = orderedItems.map((item, idx) =>
+                    `${idx + 1}. ${item.name} (${item.qty} ${item.unit.replace("/", "")}) = ${formatRupiah(item.sub)}`
+                ).join("\n");
+
+                let waMsg = `*KONFIRMASI PESANAN - OPEN PO DAPUR MAMA*\n` +
+                    `----------------------------------\n` +
+                    `No. Nota: *${orderId}*\n` +
+                    `Tanggal PO: *${poDate}*\n` +
+                    `Nama Pemesan: *${customerName}*\n` +
+                    `No. WhatsApp: ${customerWa}\n` +
+                    `Delivery: *${delivery}*` +
+                    (delivery === "Diantar" && address ? `\nAlamat Antar: ${address}` : "") +
+                    (delivery === "Diantar" && mapsInfo.url ? `\nTitik Lokasi Google Maps (Kurir):\n${mapsInfo.url}` : "") +
+                    `\n\n*Rincian Menu Pesanan:*\n${itemsWaText}\n` +
+                    `----------------------------------\n` +
+                    `Total Harga: *${formatRupiah(grandTotal)}*\n` +
+                    `Jenis Pembayaran: *${paymentType}*\n` +
+                    `Nominal Dibayar: *${formatRupiah(payableNow)}*\n` +
+                    `Sisa Pembayaran: *${formatRupiah(remainingAmount)}*\n` +
+                    `Metode Bayar: ${paymentMethod}\n`;
+
+                const cleanDriveUrl = String(currentDriveUrl || "").trim();
+                if (cleanDriveUrl) {
+                    waMsg += `\n*Link Bukti Transfer (Google Drive):*\n${cleanDriveUrl}\n`;
+                    setTextSafe("wa-helper-note", "Link foto bukti transfer Google Drive otomatis dilampirkan ke chat WhatsApp penjual (08811105517).");
+                } else if (proofImageDataUrl && paymentMethod !== "Tunai") {
+                    waMsg += `\n_(Foto bukti transfer sudah disiapkan & akan saya kirimkan di chat ini)_\n`;
+                    setTextSafe("wa-helper-note", "Klik tombol hijau untuk membuka chat WhatsApp penjual (08811105517) & lampirkan foto bukti transfer.");
+                }
+
+                waMsg += `\nTerima kasih Dapur Mama!`;
+                return waMsg;
+            }
+
+            // Upload ke Google Drive (hamdanih85@gmail.com) menggunakan URL Apps Script tertanam permanen
+            let driveFileUrl = "";
+            const gasUrl = (localStorage.getItem(STORAGE_GAS_URL_KEY) || "").trim() || DEFAULT_GAS_WEBAPP_URL;
+            const btn = document.getElementById("submit-order-btn");
+
+            if (gasUrl && (proofImageDataUrl || paymentMethod === "Tunai")) {
+                const payload = {
+                    action: "uploadOrder",
+                    orderId, poDate, poIsoDate: poIso, customerName, customerWa, delivery,
+                    address: delivery === "Diantar" && mapsInfo.url ? `${address} | Maps: ${mapsInfo.url}` : address,
+                    itemsSummary: orderedItems.map(i => `${i.name} (${i.qty}x)`).join(", "),
+                    grandTotal: formatRupiah(grandTotal),
+                    paymentType,
+                    payableNow: formatRupiah(payableNow),
+                    remainingAmount: formatRupiah(remainingAmount),
+                    paymentMethod,
+                    imageBase64: paymentMethod === "Tunai" ? "" : (proofImageDataUrl || "")
+                };
+
+                try {
+                    if (btn) btn.disabled = true;
+                    setTextSafe("submit-btn-text", "Mengunggah ke Google Drive...");
+                    const resp = await fetch(gasUrl, {
+                        method: "POST",
+                        mode: "cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!resp.ok) {
+                        throw new Error(`HTTP ${resp.status}`);
+                    }
+                    const resData = await resp.json();
+                    if (resData && resData.status === "success" && resData.fileUrl) {
+                        driveFileUrl = String(resData.fileUrl).trim();
+                        showToast("Bukti transfer tersimpan ke Google Drive & siap masuk ke WA!", "success");
+                    } else if (resData && resData.fileUrl) {
+                        driveFileUrl = String(resData.fileUrl).trim();
+                    }
+                } catch (e) {
+                    try {
+                        await fetch(gasUrl, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(payload)
+                        });
+                        showToast("Data pesanan dikirim ke Google Drive & Sheets.", "info");
+                    } catch (fallbackErr) {
+                        console.warn("Google Drive upload skipped/failed:", fallbackErr);
+                        showToast("Pesanan tetap diproses secara lokal (unggah Drive dilewati).", "info");
+                    }
+                } finally {
+                    if (btn) btn.disabled = false;
+                    setTextSafe("submit-btn-text", "Pesan Sekarang");
+                }
+            }
+
+            // Isi data Struk
+            setTextSafe("receipt-po-date", `OPEN PO: ${poDate}`);
+            setTextSafe("receipt-order-id", orderId);
+            setTextSafe("receipt-timestamp", timestampStr);
+            setTextSafe("receipt-name", customerName);
+            setTextSafe("receipt-wa", customerWa);
+            setTextSafe("receipt-delivery", delivery);
+
+            const addrRow = document.getElementById("receipt-address-row");
+            const mapsRow = document.getElementById("receipt-maps-row");
+            const mapsAnchor = document.getElementById("receipt-maps-link");
+            if (delivery === "Diantar" && address) {
+                setTextSafe("receipt-address", address);
+                addrRow?.classList.remove("hidden");
+                if (mapsInfo.url && mapsRow && mapsAnchor) {
+                    mapsAnchor.href = mapsInfo.url;
+                    mapsAnchor.textContent = mapsInfo.url;
+                    mapsRow.classList.remove("hidden");
+                } else {
+                    mapsRow?.classList.add("hidden");
+                }
+            } else {
+                addrRow?.classList.add("hidden");
+                mapsRow?.classList.add("hidden");
+            }
+
+            const itemsListEl = document.getElementById("receipt-items-list");
+            if (itemsListEl) {
+                itemsListEl.innerHTML = orderedItems.map(i => `
+                    <div class="flex justify-between gap-2">
+                        <span>${i.name} <strong>(${i.qty}x)</strong></span>
+                        <span class="font-semibold whitespace-nowrap">${formatRupiah(i.sub)}</span>
+                    </div>
+                `).join("");
+            }
+
+            setTextSafe("receipt-total", formatRupiah(grandTotal));
+            setTextSafe("receipt-pay-type-label", isFull ? "PELUNASAN (100%)" : "WAJIB DP (30%)");
+            setTextSafe("receipt-dp", formatRupiah(payableNow));
+            setTextSafe("receipt-remaining-label", isFull ? "Sisa Pelunasan (0%)" : "Sisa Pelunasan (70%)");
+            setTextSafe("receipt-remaining", formatRupiah(remainingAmount));
+            setTextSafe("receipt-payment-method", paymentMethod);
+            setTextSafe("receipt-proof-status", proofImageDataUrl ? (driveFileUrl ? "Tersimpan di Google Drive" : "Terlampir (Siap Kirim)") : "Bayar Tunai");
+
+            const driveRow = document.getElementById("receipt-drive-link-row");
+            const driveAnchor = document.getElementById("receipt-drive-link");
+            if (driveFileUrl && driveRow && driveAnchor) {
+                driveAnchor.href = driveFileUrl;
+                driveAnchor.textContent = driveFileUrl;
+                driveRow.classList.remove("hidden");
+                setTextSafe("modal-drive-badge", "Bukti tersimpan di Google Drive & siap dikirim ke WA!");
+            } else {
+                driveRow?.classList.add("hidden");
+                setTextSafe("modal-drive-badge", "Struk siap dicetak & dikirim ke WhatsApp Penjual");
+            }
+
+            const thumbBox = document.getElementById("receipt-proof-thumb-box");
+            const thumbImg = document.getElementById("receipt-proof-img");
+            if (proofImageDataUrl && thumbBox && thumbImg) {
+                thumbImg.src = proofImageDataUrl;
+                thumbBox.classList.remove("hidden");
+            } else {
+                thumbBox?.classList.add("hidden");
+            }
+
+            const waMsg = buildOrderWhatsAppMessage(driveFileUrl);
+
+            const waBtn = document.getElementById("whatsapp-confirm-btn");
+            if (waBtn) {
+                waBtn.href = `https://wa.me/${SELLER_WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+                waBtn.onclick = function() {
+                    setTimeout(() => {
+                        resetOrderForm();
+                    }, 300);
+                };
+            }
+
+            document.getElementById("order-success-modal")?.classList.remove("hidden");
+            safeRenderIcons();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById("order-success-modal")?.classList.add("hidden");
+        }
+
+        function resetOrderForm() {
+            MENU_ITEMS.forEach(item => {
+                quantities[item.id] = 0;
+                const inp = document.getElementById(`qty-input-${item.id}`);
+                if (inp) inp.value = 0;
+            });
+            ["customer-name", "customer-wa", "customer-address"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            customerGpsCoords = null;
+            setTextSafe("get-gps-btn-text", "Ambil Titik Lokasi GPS");
+            document.getElementById("maps-link-preview-box")?.classList.add("hidden");
+            document.querySelectorAll('input[name="delivery_option"]').forEach(r => r.checked = false);
+            const defaultPayType = document.querySelector('input[name="payment_type"][value="DP 30%"]');
+            if (defaultPayType) defaultPayType.checked = true;
+            const defaultPayMethod = document.querySelector('input[name="payment_method"][value="Transfer BCA"]');
+            if (defaultPayMethod) defaultPayMethod.checked = true;
+            handleDeliveryChange();
+            handlePaymentTypeChange();
+            handlePaymentMethodChange();
+            removeProofImage();
+            recalculateTotals();
+            closeSuccessModal();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Form berhasil direset untuk pesanan baru!", "info");
+        }
+
+        function printReceipt() {
+            window.print();
+        }
+
+        // 5. Panel Admin (Open Tanggal PO & Google Drive Apps Script)
+        function openAdminModal() {
+            document.getElementById("admin-pin-step")?.classList.remove("hidden");
+            document.getElementById("admin-editor-step")?.classList.add("hidden");
+            document.getElementById("admin-pin-error")?.classList.add("hidden");
+            const pinInp = document.getElementById("admin-pin-input");
+            if (pinInp) pinInp.value = "";
+            document.getElementById("admin-modal")?.classList.remove("hidden");
+            safeRenderIcons();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("admin-modal")?.classList.add("hidden");
+        }
+
+        function verifyAdminPin() {
+            const val = (document.getElementById("admin-pin-input")?.value || "").trim();
+            if (val === ADMIN_PIN) {
+                document.getElementById("admin-pin-step")?.classList.add("hidden");
+                document.getElementById("admin-editor-step")?.classList.remove("hidden");
+                const poInp = document.getElementById("admin-po-text-input");
+                const pickerInp = document.getElementById("admin-date-picker");
+                const closePoInp = document.getElementById("admin-close-po-text-input");
+                const closePickerInp = document.getElementById("admin-close-date-picker");
+                const gasInp = document.getElementById("admin-gas-url-input");
+                if (poInp) poInp.value = document.getElementById("po-date-display")?.value || "";
+                if (pickerInp) pickerInp.value = localStorage.getItem(STORAGE_PO_ISO_KEY) || getLocalIsoDate(new Date());
+                if (closePoInp) closePoInp.value = document.getElementById("close-po-date-display")?.value || "";
+                if (closePickerInp) closePickerInp.value = localStorage.getItem(STORAGE_CLOSE_PO_ISO_KEY) || getLocalIsoDate(new Date());
+                if (gasInp) gasInp.value = (localStorage.getItem(STORAGE_GAS_URL_KEY) || "").trim() || DEFAULT_GAS_WEBAPP_URL;
+                pendingDeleteMenuId = null;
+                renderAdminMenuManager();
+                renderAdminProductionSummary();
+                syncOrdersFromSheets(false);
+                safeRenderIcons();
+            } else {
+                document.getElementById("admin-pin-error")?.classList.remove("hidden");
+            }
+        }
+
+        function syncDatePickerToText() {
+            const val = document.getElementById("admin-date-picker")?.value;
+            if (!val) return;
+            const [y, m, d] = val.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            const poInp = document.getElementById("admin-po-text-input");
+            if (poInp) poInp.value = formatIndonesianDate(dt);
+        }
+
+        function syncCloseDatePickerToText() {
+            const val = document.getElementById("admin-close-date-picker")?.value;
+            if (!val) return;
+            const [y, m, d] = val.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            const closePoInp = document.getElementById("admin-close-po-text-input");
+            if (closePoInp) closePoInp.value = formatIndonesianDate(dt);
+        }
+
+        function copyGasCode() {
+            const codeEl = document.getElementById("gas-script-code");
+            if (!codeEl) return;
+            const ta = document.createElement("textarea");
+            ta.value = codeEl.textContent;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("Kode Google Apps Script berhasil disalin!", "success");
+            } catch (e) {
+                showToast("Gagal menyalin kode otomatis.", "error");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function saveAdminSettings() {
+            const newPo = (document.getElementById("admin-po-text-input")?.value || "").trim();
+            const pickerIso = (document.getElementById("admin-date-picker")?.value || "").trim();
+            const newClosePo = (document.getElementById("admin-close-po-text-input")?.value || "").trim();
+            const closePickerIso = (document.getElementById("admin-close-date-picker")?.value || "").trim();
+            const newGas = (document.getElementById("admin-gas-url-input")?.value || "").trim();
+            if (newPo) {
+                localStorage.setItem(STORAGE_PO_KEY, newPo);
+                if (pickerIso) {
+                    localStorage.setItem(STORAGE_PO_ISO_KEY, pickerIso);
+                }
+                const disp = document.getElementById("po-date-display");
+                if (disp) disp.value = newPo;
+            }
+            if (newClosePo) {
+                localStorage.setItem(STORAGE_CLOSE_PO_KEY, newClosePo);
+                if (closePickerIso) {
+                    localStorage.setItem(STORAGE_CLOSE_PO_ISO_KEY, closePickerIso);
+                }
+                const closeDisp = document.getElementById("close-po-date-display");
+                if (closeDisp) closeDisp.value = newClosePo;
+            }
+            localStorage.setItem(STORAGE_GAS_URL_KEY, newGas || DEFAULT_GAS_WEBAPP_URL);
+            checkAndRunAutoH3Reset();
+            renderAdminProductionSummary();
+            applyPoClosedState();
+            closeAdminModal();
+            showToast("Pengaturan Admin berhasil disimpan!", "success");
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            if (!localStorage.getItem(STORAGE_GAS_URL_KEY)) {
+                localStorage.setItem(STORAGE_GAS_URL_KEY, DEFAULT_GAS_WEBAPP_URL);
+            }
+            initPoDate();
+            renderMenuList();
+            applyPoClosedState();
+            handlePaymentTypeChange();
+            handlePaymentMethodChange();
+            renderAdminProductionSummary();
+            safeRenderIcons();
+
+            checkScheduled2200Recap();
+            if (autoSendTimerId) clearInterval(autoSendTimerId);
+            autoSendTimerId = setInterval(() => {
+                applyPoClosedState();
+                checkScheduled2200Recap();
+            }, 30000);
+        });
+        window.addEventListener("load", safeRenderIcons);
+    </script>
+</body>
+</html>
